@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Will You Be My Valentine?</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #ffeff6;
+            color: #5a003a;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+            color: #d40072;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #a8005c;
+            font-style: italic;
+            margin-bottom: 40px;
+        }
+        
+        .heart-section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 30px 0;
+            position: relative;
+        }
+        
+        .heart {
+            width: 200px;
+            height: 200px;
+            background-color: #ff4081;
+            position: relative;
+            transform: rotate(45deg);
+            box-shadow: 0 0 30px rgba(255, 64, 129, 0.5);
+            animation: heartbeat 1.2s infinite;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .heart:hover {
+            transform: rotate(45deg) scale(1.1);
+        }
+        
+        .heart:before,
+        .heart:after {
+            content: '';
+            width: 200px;
+            height: 200px;
+            background-color: #ff4081;
+            border-radius: 50%;
+            position: absolute;
+        }
+        
+        .heart:before {
+            top: -100px;
+            left: 0;
+        }
+        
+        .heart:after {
+            top: 0;
+            left: -100px;
+        }
+        
+        .heart-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-45deg);
+            color: white;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            z-index: 10;
+            width: 150px;
+        }
+        
+        .message-section {
+            background-color: rgba(255, 255, 255, 0.8);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            line-height: 1.6;
+            border: 2px solid #ffb6d9;
+        }
+        
+        .message-section h2 {
+            color: #d40072;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2rem;
+        }
+        
+        .message-section p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .question {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: #d40072;
+            margin: 40px 0;
+            padding: 20px;
+            animation: pulse 2s infinite;
+        }
+        
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 50px 0;
+        }
+        
+        .btn {
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .yes-btn {
+            background-color: #ff4081;
+            color: white;
+        }
+        
+        .no-btn {
+            background-color: #f0f0f0;
+            color: #5a003a;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .yes-btn:hover {
+            background-color: #d40072;
+        }
+        
+        .no-btn:hover {
+            background-color: #ddd;
+        }
+        
+        .hidden-message {
+            display: none;
+            text-align: center;
+            font-size: 2rem;
+            color: #d40072;
+            margin-top: 40px;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            animation: fadeIn 2s;
+        }
+        
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 64, 129, 0.7);
+            font-size: 24px;
+            animation: float 5s infinite linear;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px 0;
+            color: #a8005c;
+            font-style: italic;
+            margin-top: 20px;
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: rotate(45deg) scale(1); }
+            5% { transform: rotate(45deg) scale(1.1); }
+            10% { transform: rotate(45deg) scale(1); }
+            15% { transform: rotate(45deg) scale(1.15); }
+            20% { transform: rotate(45deg) scale(1); }
+            100% { transform: rotate(45deg) scale(1); }
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.8; }
+            50% { opacity: 1; }
+            100% { opacity: 0.8; }
+        }
+        
+        @keyframes float {
+            0% {
+                top: 100%;
+                left: 10%;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: -10%;
+                left: 90%;
+                opacity: 0;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .heart {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .heart:before,
+            .heart:after {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .heart:before {
+                top: -75px;
+            }
+            
+            .heart:after {
+                left: -75px;
+            }
+            
+            .heart-text {
+                font-size: 1.4rem;
+                width: 120px;
+            }
+            
+            .buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .btn {
+                width: 80%;
+            }
+            
+            .question {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts-container" id="heartsContainer"></div>
+    
+    <div class="container">
+        <header>
+            <h1>My Dearest Love</h1>
+            <div class="subtitle">A special question just for you...</div>
+        </header>
+        
+        <div class="heart-section">
+            <div class="heart" id="mainHeart">
+                <div class="heart-text">Click Me!</div>
+            </div>
+        </div>
+        
+        <div class="message-section">
+            <h2>To the Most Amazing Person in My Life</h2>
+            <p>Every moment with you feels like a beautiful dream that I never want to wake up from. Your smile lights up my world, our goofy moments make me feel warm, your laughter is my favorite melody, and your love is the greatest gift I've ever received.</p>
+            <p>This past months with you has been filled with unforgettable memories, and I can't imagine my future without you in it. You make every day brighter just by being you.</p>
+            <p>With Valentine's Day approaching, I find myself thinking about how incredibly lucky I am to have you in my life. You are my best friend, my confidant, and the love of my life.</p>
+        </div>
+        
+        <div class="question" id="question">Will you be my Valentine?</div>
+        
+        <div class="buttons">
+            <button class="btn yes-btn" id="yesBtn">YES! Absolutely!</button>
+            <button class="btn no-btn" id="noBtn">Hmm... Let me think</button>
+        </div>
+        
+        <div class="hidden-message" id="hiddenMessage">
+            <i class="fas fa-heart" style="color:#ff4081; font-size: 3rem; margin-bottom: 20px;"></i>
+            <h2>You've made me the happiest person in the world!</h2>
+            <p>I promise to make this Valentine's Day unforgettable for us both. <br> I love you more than words can express! ❤️</p>
+        </div>
+        
+        <footer>
+            <p>Made with <i class="fas fa-heart" style="color:#ff4081;"></i> for the most special person in my life</p>
+        </footer>
+    </div>
+
+    <script>
+        // Create floating hearts
+        const heartsContainer = document.getElementById('heartsContainer');
+        for (let i = 0; i < 30; i++) {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = '<i class="fas fa-heart"></i>';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDuration = (Math.random() * 10 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+            heartsContainer.appendChild(heart);
+        }
+        
+        // Interactive heart
+        const mainHeart = document.getElementById('mainHeart');
+        const heartText = document.querySelector('.heart-text');
+        
+        mainHeart.addEventListener('click', function() {
+            heartText.textContent = "I Love You!";
+            mainHeart.style.backgroundColor = "#d40072";
+            mainHeart.style.boxShadow = "0 0 50px rgba(212, 0, 114, 0.8)";
+            
+            // Create burst of hearts
+            createHeartBurst();
+            
+            setTimeout(() => {
+                heartText.textContent = "Click Me!";
+                mainHeart.style.backgroundColor = "#ff4081";
+                mainHeart.style.boxShadow = "0 0 30px rgba(255, 64, 129, 0.5)";
+            }, 3000);
+        });
+        
+        // Yes button functionality
+        const yesBtn = document.getElementById('yesBtn');
+        const hiddenMessage = document.getElementById('hiddenMessage');
+        const question = document.getElementById('question');
+        const buttons = document.querySelector('.buttons');
+        
+        yesBtn.addEventListener('click', function() {
+            hiddenMessage.style.display = 'block';
+            question.style.display = 'none';
+            buttons.style.display = 'none';
+            
+            // Create a bigger heart burst
+            createHeartBurst(50);
+            
+            // Change background color
+            document.body.style.backgroundColor = "#ffe6f0";
+            
+            // Play a sound (optional - would need actual sound file)
+            // let audio = new Audio('happy-sound.mp3');
+            // audio.play();
+        });
+        
+        // No button functionality
+        const noBtn = document.getElementById('noBtn');
+        
+        noBtn.addEventListener('mouseover', function() {
+            // Move the button to a random position
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        });
+        
+        noBtn.addEventListener('click', function() {
+            // When clicked, show a playful message and transform to yes
+            noBtn.textContent = "Just kidding! YES!";
+            noBtn.classList.remove('no-btn');
+            noBtn.classList.add('yes-btn');
+            noBtn.style.position = 'static';
+            
+            // After 2 seconds, trigger the yes response
+            setTimeout(() => {
+                hiddenMessage.style.display = 'block';
+                question.style.display = 'none';
+                buttons.style.display = 'none';
+                createHeartBurst(50);
+                document.body.style.backgroundColor = "#ffe6f0";
+            }, 2000);
+        });
+        
+        // Function to create a burst of hearts
+        function createHeartBurst(count = 20) {
+            for (let i = 0; i < count; i++) {
+                const burstHeart = document.createElement('div');
+                burstHeart.innerHTML = '<i class="fas fa-heart"></i>';
+                burstHeart.style.position = 'fixed';
+                burstHeart.style.color = '#ff4081';
+                burstHeart.style.fontSize = (Math.random() * 30 + 20) + 'px';
+                burstHeart.style.left = Math.random() * 100 + 'vw';
+                burstHeart.style.top = '80%';
+                burstHeart.style.opacity = '1';
+                burstHeart.style.zIndex = '1000';
+                burstHeart.style.pointerEvents = 'none';
+                burstHeart.style.transform = 'translate(-50%, -50%)';
+                
+                document.body.appendChild(burstHeart);
+                
+                // Animate the heart
+                const animation = burstHeart.animate([
+                    { top: '80%', opacity: 1, transform: 'translate(-50%, -50%) scale(1)' },
+                    { top: Math.random() * 80 + '%', opacity: 0, transform: 'translate(-50%, -50%) scale(0.5)' }
+                ], {
+                    duration: Math.random() * 2000 + 2000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+                
+                // Remove the heart after animation
+                animation.onfinish = () => {
+                    burstHeart.remove();
+                };
+            }
+        }
+        
+        // Add a romantic message when page loads
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                createHeartBurst(10);
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
